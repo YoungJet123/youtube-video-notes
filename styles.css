@@ -1,0 +1,759 @@
+/* 开发版本信息样式 */
+.dev-version-info {
+    position: absolute;
+    top: 8px;
+    right: 8px;
+    background: var(--color-orange);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    font-weight: 600;
+    z-index: 10;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+    animation: dev-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes dev-pulse {
+    0% { opacity: 0.8; }
+    100% { opacity: 1; }
+}
+
+/* 设置面板版本信息样式 */
+.version-info {
+    background: var(--background-secondary);
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    margin-bottom: 20px;
+}
+
+.version-badge {
+    background: var(--color-orange);
+    color: white;
+    padding: 4px 12px;
+    border-radius: 12px;
+    font-size: 12px;
+    font-weight: 600;
+    display: inline-block;
+}
+
+/* YouTube视频容器样式 */
+.youtube-video-container {
+    margin: 20px 0;
+    padding: 15px;
+    border: 2px solid var(--background-modifier-border);
+    border-radius: 8px;
+    background: var(--background-primary);
+    position: relative;
+}
+
+/* 视频标题样式 */
+.youtube-video-container .video-title {
+    margin: 0 0 15px 0;
+    color: var(--text-accent);
+    font-weight: 600;
+    text-align: center;
+}
+
+/* YouTube iframe样式 */
+.youtube-iframe {
+    width: 100%;
+    border-radius: 6px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    transition: box-shadow 0.3s ease;
+}
+
+.youtube-iframe:hover {
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* 视频控制按钮容器 */
+.video-controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    flex-wrap: wrap;
+    transition: all 0.3s ease;
+    max-height: 200px;
+    overflow: hidden;
+}
+
+/* 控制面板折叠状态 */
+.video-controls.collapsed {
+    max-height: 60px;
+    opacity: 0.8;
+}
+
+.video-controls.collapsed:hover {
+    max-height: 200px;
+    opacity: 1;
+}
+
+/* 合并的播放/暂停按钮 */
+.play-pause-btn {
+    position: relative;
+    background: linear-gradient(135deg, #a8b5a0, #9aaa92);
+    border: none;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    min-width: 140px;
+    overflow: hidden;
+}
+
+.play-pause-btn:hover {
+    background: linear-gradient(135deg, #9aaa92, #a8b5a0);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(168, 181, 160, 0.3);
+}
+
+/* 处理中状态 */
+.play-pause-btn.processing {
+    opacity: 0.7;
+    cursor: not-allowed;
+    background: linear-gradient(135deg, #999, #777);
+    transform: none;
+}
+
+.play-pause-btn.processing::after {
+    content: "⏳";
+    position: absolute;
+    right: 8px;
+    top: 50%;
+    transform: translateY(-50%);
+    font-size: 12px;
+}
+
+.play-pause-content {
+    position: relative;
+    width: 100%;
+    height: 100%;
+}
+
+.play-icon, .pause-icon {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* 默认显示播放图标 */
+.play-pause-btn[data-state="paused"] .play-icon {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.play-pause-btn[data-state="paused"] .pause-icon {
+    opacity: 0;
+    transform: translateY(-20px);
+}
+
+/* 播放状态显示暂停图标 */
+.play-pause-btn[data-state="playing"] .play-icon {
+    opacity: 0;
+    transform: translateY(20px);
+}
+
+.play-pause-btn[data-state="playing"] .pause-icon {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* 其他控制按钮样式 */
+.reload-btn {
+    background: linear-gradient(135deg, #c4a484, #b5966f);
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.reload-btn:hover {
+    background: linear-gradient(135deg, #b5966f, #c4a484);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(196, 164, 132, 0.3);
+}
+
+.diagnostic-btn {
+    background: linear-gradient(135deg, #a7a0c1, #9189b0);
+    border: none;
+    color: white;
+    padding: 10px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.diagnostic-btn:hover {
+    background: linear-gradient(135deg, #9189b0, #a7a0c1);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(167, 160, 193, 0.3);
+}
+
+/* 重新导入按钮样式 */
+.reimport-btn {
+    background: linear-gradient(135deg, #92c5c5, #7db3b3);
+    border: none;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 12px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+.reimport-btn:hover {
+    background: linear-gradient(135deg, #7db3b3, #92c5c5);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(146, 197, 197, 0.3);
+}
+
+/* 优化的字幕导入区域 */
+.subtitle-import-zone {
+    margin: 20px 0;
+    padding: 30px 20px;
+    border: 2px dashed var(--background-modifier-border);
+    border-radius: 12px;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 16px;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    cursor: pointer;
+    position: relative;
+    background: var(--background-secondary);
+    overflow: hidden;
+}
+
+.subtitle-import-zone::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -100%;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+    transition: left 0.5s ease;
+}
+
+.subtitle-import-zone:hover::before {
+    left: 100%;
+}
+
+.subtitle-import-zone:hover {
+    border-color: var(--interactive-accent);
+    background: var(--background-modifier-hover);
+    color: var(--text-normal);
+    transform: scale(1.02);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.1);
+}
+
+.subtitle-import-zone.dragover {
+    border-color: var(--interactive-accent);
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+    transform: scale(1.05);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.2);
+}
+
+.format-hint {
+    margin-top: 8px;
+    font-size: 12px;
+    opacity: 0.7;
+    font-weight: normal;
+}
+
+/* 字幕显示区域 */
+.subtitle-display-area {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--background-secondary);
+    border-radius: 8px;
+    border: 1px solid var(--background-modifier-border);
+}
+
+/* 当前字幕显示 */
+.current-subtitle {
+    padding: 15px;
+    background: var(--background-primary);
+    border-radius: 6px;
+    border-left: 4px solid var(--interactive-accent);
+    font-size: 16px;
+    font-weight: 500;
+    text-align: center;
+    margin-bottom: 15px;
+    min-height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s ease;
+}
+
+.current-subtitle.empty {
+    opacity: 0.5;
+    font-style: italic;
+}
+
+/* 当前翻译显示 */
+.current-translation {
+    padding: 12px;
+    background: var(--background-modifier-hover);
+    border-radius: 6px;
+    border-left: 4px solid var(--interactive-accent);
+    font-size: 14px;
+    font-style: italic;
+    text-align: center;
+    margin-bottom: 15px;
+    color: var(--text-muted);
+    transition: all 0.3s ease;
+}
+
+.current-translation.hidden {
+    display: none;
+}
+
+/* 字幕列表标题和批量翻译按钮 */
+.subtitle-list-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.subtitle-list-header h4 {
+    margin: 0;
+    color: var(--text-accent);
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.batch-translate-btn {
+    padding: 6px 12px;
+    background: linear-gradient(135deg, #b8b2d1, #a99cc4);
+    color: white;
+    border: none;
+    border-radius: 15px;
+    font-size: 12px;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.batch-translate-btn:hover {
+    background: linear-gradient(135deg, #a99cc4, #b8b2d1);
+    transform: scale(1.05);
+    box-shadow: 0 4px 12px rgba(184, 178, 209, 0.3);
+}
+
+.batch-translate-btn:active {
+    transform: scale(0.95);
+}
+
+/* 字幕列表容器 */
+.subtitle-list-container {
+    max-height: 300px;
+    overflow-y: auto;
+    border: 1px solid var(--background-modifier-border);
+    border-radius: 6px;
+    background: var(--background-primary);
+}
+
+/* 字幕项目 */
+.subtitle-item {
+    padding: 10px 15px;
+    border-bottom: 1px solid var(--background-modifier-border);
+    cursor: pointer;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.subtitle-item:last-child {
+    border-bottom: none;
+}
+
+.subtitle-item:hover {
+    background: var(--background-modifier-hover);
+}
+
+.subtitle-item.active {
+    background: var(--interactive-accent);
+    color: var(--text-on-accent);
+}
+
+.subtitle-item.playing {
+    animation: subtitle-pulse 2s ease-in-out infinite alternate;
+}
+
+@keyframes subtitle-pulse {
+    0% { 
+        box-shadow: 0 0 0 rgba(0, 0, 0, 0);
+        background: var(--interactive-accent);
+    }
+    100% { 
+        box-shadow: 0 0 20px rgba(var(--interactive-accent-rgb), 0.3);
+        background: var(--interactive-accent-hover);
+    }
+}
+
+/* 字幕时间标签 */
+.subtitle-time {
+    min-width: 60px;
+    font-family: var(--font-monospace);
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-accent);
+    background: var(--background-modifier-border);
+    padding: 2px 6px;
+    border-radius: 4px;
+    flex-shrink: 0;
+}
+
+.subtitle-item.active .subtitle-time {
+    background: rgba(255, 255, 255, 0.2);
+    color: var(--text-on-accent);
+}
+
+.subtitle-text {
+    flex: 1;
+    line-height: 1.4;
+    min-width: 200px;
+}
+
+/* 字幕按钮容器 */
+.subtitle-buttons {
+    display: flex;
+    gap: 6px;
+    align-items: center;
+    flex-shrink: 0;
+}
+
+/* 翻译按钮样式 */
+.subtitle-translate-btn {
+    background: linear-gradient(135deg, #d4a7a7, #c49595);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.subtitle-translate-btn:hover {
+    background: linear-gradient(135deg, #c49595, #d4a7a7);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(212, 167, 167, 0.4);
+}
+
+.subtitle-translate-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+    transform: none;
+}
+
+.subtitle-translate-btn:active {
+    transform: scale(0.9);
+}
+
+/* 笔记按钮样式 */
+.subtitle-note-btn {
+    background: linear-gradient(135deg, #a8b5a0, #9aaa92);
+    border: none;
+    color: white;
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    flex-shrink: 0;
+}
+
+.subtitle-note-btn:hover {
+    background: linear-gradient(135deg, #9aaa92, #a8b5a0);
+    transform: scale(1.1);
+    box-shadow: 0 4px 12px rgba(168, 181, 160, 0.4);
+}
+
+.subtitle-note-btn:active {
+    transform: scale(0.9);
+}
+
+/* 字幕翻译显示 */
+.subtitle-translation {
+    width: 100%;
+    font-size: 12px;
+    color: var(--text-muted);
+    font-style: italic;
+    margin-top: 5px;
+    padding: 8px;
+    background: var(--background-modifier-hover);
+    border-radius: 4px;
+    border-left: 3px solid var(--interactive-accent);
+    line-height: 1.3;
+}
+
+.subtitle-item.active .subtitle-translation {
+    color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.1);
+    border-left-color: rgba(255, 255, 255, 0.3);
+}
+
+/* 字幕列表滚动条样式 */
+.subtitle-list-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+.subtitle-list-container::-webkit-scrollbar-track {
+    background: var(--background-modifier-border);
+    border-radius: 4px;
+}
+
+.subtitle-list-container::-webkit-scrollbar-thumb {
+    background: var(--interactive-accent);
+    border-radius: 4px;
+}
+
+.subtitle-list-container::-webkit-scrollbar-thumb:hover {
+    background: var(--interactive-accent-hover);
+}
+
+/* 诊断容器样式 */
+.diagnostic-container {
+    margin-top: 20px;
+    padding: 15px;
+    background: var(--background-secondary);
+    border-radius: 6px;
+    border: 1px solid var(--background-modifier-border);
+}
+
+.diagnostic-container h4 {
+    margin: 0 0 15px 0;
+    color: var(--text-accent);
+}
+
+/* 诊断结果样式 */
+.diagnostic-result {
+    padding: 8px 12px;
+    margin: 8px 0;
+    border-radius: 4px;
+    border-left: 4px solid;
+}
+
+.diagnostic-result.success {
+    background: var(--background-modifier-success);
+    border-left-color: var(--text-success);
+}
+
+.diagnostic-result.error {
+    background: var(--background-modifier-error);
+    border-left-color: var(--text-error);
+}
+
+.diagnostic-result strong {
+    font-weight: 600;
+}
+
+/* 错误消息样式 */
+.video-error {
+    background: var(--background-modifier-error);
+    color: var(--text-error);
+    padding: 15px;
+    border-radius: 6px;
+    margin: 10px 0;
+    border-left: 4px solid var(--text-error);
+    font-weight: 500;
+}
+
+/* 响应式设计 */
+@media (max-width: 768px) {
+    .video-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .video-control-btn {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .youtube-video-container {
+        padding: 10px;
+    }
+    
+    .subtitle-list-header {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .batch-translate-btn {
+        align-self: center;
+        width: fit-content;
+    }
+    
+    .subtitle-item {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 8px;
+    }
+    
+    .subtitle-buttons {
+        align-self: flex-end;
+        margin-left: 0;
+    }
+    
+    .subtitle-text {
+        min-width: auto;
+        width: 100%;
+    }
+    
+    .subtitle-time {
+        align-self: flex-start;
+    }
+}
+
+/* 加载动画 */
+@keyframes loading-pulse {
+    0% { opacity: 0.6; }
+    50% { opacity: 1; }
+    100% { opacity: 0.6; }
+}
+
+.subtitle-loading {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+    color: var(--text-muted);
+}
+
+.subtitle-loading::before {
+    content: '⏳';
+    margin-right: 8px;
+    animation: loading-pulse 1.5s infinite;
+}
+
+/* ===============================
+   沉浸模式样式
+   =============================== */
+
+.youtube-video-container.immersive-mode {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    z-index: 1000;
+    background: #000;
+    border: none;
+    border-radius: 0;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+}
+
+.youtube-video-container.immersive-mode .youtube-iframe {
+    width: 100% !important;
+    height: 100vh !important;
+    flex: 1;
+}
+
+.youtube-video-container.immersive-mode .video-title {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    color: white;
+    background: rgba(0, 0, 0, 0.7);
+    padding: 10px 15px;
+    border-radius: 6px;
+    z-index: 1001;
+    font-size: 18px;
+    margin: 0;
+}
+
+.youtube-video-container.immersive-mode .controls-container {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    transform: translateX(-50%);
+    background: rgba(0, 0, 0, 0.8);
+    padding: 10px 20px;
+    border-radius: 8px;
+    z-index: 1001;
+}
+
+.youtube-video-container.immersive-mode .subtitle-container {
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    max-width: 400px;
+    max-height: 60vh;
+    background: rgba(0, 0, 0, 0.8);
+    border-radius: 8px;
+    z-index: 1001;
+    overflow-y: auto;
+}
+
+/* ===============================
+   设置面板快捷键样式
+   =============================== */
+
+.setting-item-description code {
+    background: var(--background-secondary);
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-family: var(--font-monospace);
+    font-size: 13px;
+    color: var(--text-accent);
+}
+
+/* 快捷键活跃状态指示 */
+.youtube-video-container.hotkeys-active::before {
+    content: '⌨️ 快捷键已激活';
+    position: absolute;
+    top: 10px;
+    left: 10px;
+    background: var(--color-green);
+    color: white;
+    padding: 4px 8px;
+    border-radius: 4px;
+    font-size: 11px;
+    z-index: 100;
+    animation: fade-in-out 3s ease-in-out;
+}
+
+@keyframes fade-in-out {
+    0%, 100% { opacity: 0; }
+    20%, 80% { opacity: 1; }
+}

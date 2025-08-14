@@ -1,0 +1,11 @@
+{
+  "id": "youtube-video-notes",
+  "name": "YouTube Video Notes",
+  "version": "1.8.0",
+  "minAppVersion": "0.15.0",
+  "description": "Obsidian plugin for taking notes while watching YouTube videos. Features include subtitle synchronization, manual subtitle import, auto-translation with cache support, and keyboard shortcuts for video control.",
+  "author": "Jet Young",
+  "authorUrl": "",
+  "fundingUrl": "",
+  "isDesktopOnly": false
+}
