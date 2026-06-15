@@ -4,8 +4,9 @@
   "description": "Obsidian plugin for taking notes while watching YouTube videos. Features include subtitle synchronization, manual subtitle import, auto-translation with cache support, and customizable keyboard shortcuts.",
   "main": "main.js",
   "scripts": {
-    "dev": "node esbuild.config.mjs",
-    "build": "node esbuild.config.mjs production"
+    "check": "node -c main.js",
+    "dev": "npm run check",
+    "build": "npm run check"
   },
   "keywords": ["obsidian", "plugin", "youtube", "video", "notes", "subtitles", "translation", "keyboard-shortcuts"],
   "author": "Jet Young",

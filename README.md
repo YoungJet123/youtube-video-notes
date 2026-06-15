@@ -150,37 +150,49 @@ Hello, this is a subtitle.
 ### Prerequisites
 - Node.js >= 16.0.0
 - npm >= 8.0.0
-- TypeScript knowledge
+- Basic familiarity with Obsidian plugin installation
 
-### Setup Development Environment
+### Repository Notes
+
+This repository currently contains the packaged Obsidian plugin files used at runtime:
+
+```
+├── main.js                 # Bundled plugin entry
+├── manifest.json           # Plugin metadata
+├── styles.css              # Plugin stylesheets
+├── package.json            # Validation scripts and metadata
+└── README.md               # Documentation
+```
+
+The TypeScript source files and esbuild configuration are not included in this package. Changes in this repository should be made directly against `main.js` unless the source project is restored.
+
+### Setup Local Validation
 
 ```bash
 # Clone the repository
-git clone https://github.com/yourusername/youtube-video-notes.git
+git clone https://github.com/YoungJett123/youtube-video-notes.git
 cd youtube-video-notes
 
 # Install dependencies
 npm install
 
-# Start development build (with hot reload)
-npm run dev
+# Validate the bundled plugin file
+npm run check
 
-# Production build
+# Alias for validation in the packaged repository
 npm run build
 ```
 
 ### Project Structure
 ```
-├── main.ts                 # Main plugin source code
+├── main.js                 # Bundled plugin entry
 ├── manifest.json          # Plugin metadata
 ├── styles.css             # Plugin stylesheets
-├── package.json           # Node.js dependencies
-├── tsconfig.json          # TypeScript configuration
-├── esbuild.config.mjs     # Build configuration
-└── docs/                  # Documentation
-    ├── DEVELOPMENT_GUIDE.md
-    ├── HOTKEYS_GUIDE.md
-    └── usage-guide.md
+├── package.json           # Validation scripts and metadata
+├── CHANGELOG.md           # Release history
+├── CONTRIBUTING.md        # Contribution guide
+├── SECURITY.md            # Security policy
+└── LICENSE                # MIT license
 ```
 
 ### Architecture Overview

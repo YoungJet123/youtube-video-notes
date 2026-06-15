@@ -101,6 +101,15 @@ var ForeignLanguageVideoPlugin = class extends import_obsidian.Plugin {
       if (tracker.timeTrackingInterval) {
         clearInterval(tracker.timeTrackingInterval);
       }
+      if (tracker.initTimeout) {
+        clearTimeout(tracker.initTimeout);
+      }
+      if (tracker.userScrollTimeout) {
+        clearTimeout(tracker.userScrollTimeout);
+      }
+      if (tracker.messageHandler) {
+        window.removeEventListener("message", tracker.messageHandler);
+      }
       if (tracker.readinessCheck) {
         if (tracker.readinessCheck.fallbackTimeout) {
           clearTimeout(tracker.readinessCheck.fallbackTimeout);
@@ -305,14 +314,20 @@ var ForeignLanguageVideoPlugin = class extends import_obsidian.Plugin {
     const tracker = this.videoProgressTrackers.get(trackerId);
     if (!tracker)
       return;
-    setTimeout(() => {
+    if (tracker.initTimeout) {
+      clearTimeout(tracker.initTimeout);
+    }
+    tracker.initTimeout = setTimeout(() => {
       var _a;
+      const latestTracker = this.videoProgressTrackers.get(trackerId);
+      if (!latestTracker)
+        return;
       const initMessage = {
         event: "listening",
         id: trackerId,
         channel: "widget"
       };
-      (_a = tracker.iframe.contentWindow) == null ? void 0 : _a.postMessage(JSON.stringify(initMessage), "https://www.youtube.com");
+      (_a = latestTracker.iframe.contentWindow) == null ? void 0 : _a.postMessage(JSON.stringify(initMessage), "https://www.youtube.com");
       this.setupMessageListener(trackerId);
       this.startTimeTracking(trackerId);
     }, 1e3);
@@ -341,7 +356,7 @@ var ForeignLanguageVideoPlugin = class extends import_obsidian.Plugin {
         args: []
       };
       (_b = tracker.iframe.contentWindow) == null ? void 0 : _b.postMessage(JSON.stringify(stateMessage), "https://www.youtube.com");
-    }, 100);
+    }, this.settings.subtitleDisplaySpeed || 200);
   }
   /**
    * 设置消息监听器
@@ -356,11 +371,14 @@ var ForeignLanguageVideoPlugin = class extends import_obsidian.Plugin {
       } catch (error) {
       }
     };
-    window.addEventListener("message", messageHandler);
     const tracker = this.videoProgressTrackers.get(trackerId);
     if (tracker) {
+      if (tracker.messageHandler) {
+        window.removeEventListener("message", tracker.messageHandler);
+      }
       tracker.messageHandler = messageHandler;
     }
+    window.addEventListener("message", messageHandler);
   }
   /**
    * 处理YouTube API消息
@@ -1056,10 +1074,10 @@ var ForeignLanguageVideoPlugin = class extends import_obsidian.Plugin {
     }
     while (i < lines.length) {
       const timeLine = lines[i];
-      const timeMatch = timeLine.match(/(\d{2}):(\d{2}):(\d{2})\.(\d{3})\s*-->\s*(\d{2}):(\d{2}):(\d{2})\.(\d{3})/);
+      const timeMatch = timeLine.match(/((?:\d{2}:)?\d{2}:\d{2}\.\d{3})\s*-->\s*((?:\d{2}:)?\d{2}:\d{2}\.\d{3})/);
       if (timeMatch) {
-        const startTime = parseInt(timeMatch[1]) * 3600 + parseInt(timeMatch[2]) * 60 + parseInt(timeMatch[3]) + parseInt(timeMatch[4]) / 1e3;
-        const endTime = parseInt(timeMatch[5]) * 3600 + parseInt(timeMatch[6]) * 60 + parseInt(timeMatch[7]) + parseInt(timeMatch[8]) / 1e3;
+        const startTime = this.parseWebVTTTime(timeMatch[1]);
+        const endTime = this.parseWebVTTTime(timeMatch[2]);
         i++;
         let text = "";
         while (i < lines.length && lines[i].trim() !== "") {
@@ -1076,6 +1094,14 @@ var ForeignLanguageVideoPlugin = class extends import_obsidian.Plugin {
       i++;
     }
     return subtitles.sort((a, b) => a.start - b.start);
+  }
+  parseWebVTTTime(timeStr) {
+    const parts = timeStr.split(":");
+    const secondsPart = parts.pop() || "0";
+    const [seconds, milliseconds = "0"] = secondsPart.split(".");
+    const minutes = parts.pop() || "0";
+    const hours = parts.pop() || "0";
+    return parseInt(hours) * 3600 + parseInt(minutes) * 60 + parseInt(seconds) + parseInt(milliseconds.padEnd(3, "0").slice(0, 3)) / 1e3;
   }
   /**
    * 解析ASS格式字幕
